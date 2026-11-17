@@ -39,6 +39,12 @@
                             Disabled
                         </a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link ${pageContext.request.requestURI.endsWith('/Users') ? 'active' : ''}"
+                           href="${pageContext.request.contextPath}/Users">Users</a>
+                    </li>
+
                 </ul>
 
                 <ul class ="navbar-nav">
@@ -47,6 +53,7 @@
                            href="${pageContext.request.contextPath}/Login.jsp">Login</a>
                     </li>
                 </ul>
+
             </div>
         </div>
     </nav>
