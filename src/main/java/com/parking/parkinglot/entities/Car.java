@@ -15,6 +15,18 @@ public class Car {
     private String licensePlate;
     private String parkingSpot;
 
+
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private CarPhoto Photo;
+    public CarPhoto getPhoto() {
+        return Photo;
+    }
+
+    public void setPhoto(CarPhoto Photo) {
+        this.Photo = Photo;
+    }
+
+
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
     private User owner;

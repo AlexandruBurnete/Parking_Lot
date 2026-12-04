@@ -16,4 +16,11 @@
             <a href="${pageContext.request.contextPath}/AddUser" class="btn btn-primary btn-lg">Add User</a>
         </c:if>
     </div>
+    <c:if test="${not empty invoices}">
+        <h2>Invoices</h2>
+            <c:forEach var="username" items="${invoices}"> var status="status">
+                ${status.index + 1}.${username}
+                  <br/>
+            </c:forEach>
+    </c:if>
 </t:pageTemplate>
