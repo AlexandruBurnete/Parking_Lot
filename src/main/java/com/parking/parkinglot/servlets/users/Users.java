@@ -1,4 +1,4 @@
-package com.parking.parkinglot.entities;
+package com.parking.parkinglot.servlets.users;
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;

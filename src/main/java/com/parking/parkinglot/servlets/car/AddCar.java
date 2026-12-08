@@ -1,4 +1,4 @@
-package com.parking.parkinglot;
+package com.parking.parkinglot.servlets.car;
 
 import java.io.IOException;
 import java.util.List;
