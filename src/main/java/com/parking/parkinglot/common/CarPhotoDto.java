@@ -3,6 +3,8 @@ package com.parking.parkinglot.common;
 public class CarPhotoDto {
     private Long id;
     private String filename;
+    private String fileType;
+    private byte[] filecontent;
 
     public String getFileType() {
         return fileType;
@@ -20,8 +22,7 @@ public class CarPhotoDto {
         return filename;
     }
 
-    private String fileType;
-    private byte[] filecontent;
+
 
     public CarPhotoDto(Long id, byte[] filecontent, String fileType, String filename) {
         this.id = id;

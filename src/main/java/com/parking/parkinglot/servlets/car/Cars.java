@@ -1,8 +1,9 @@
-package com.parking.parkinglot;
+package com.parking.parkinglot.servlets.car;
 
 import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.ejb.CarsBean;
 import jakarta.inject.Inject;
+import jakarta.persistence.Column;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.*;
@@ -13,6 +14,8 @@ import jakarta.servlet.annotation.ServletSecurity;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.validation.constraints.Size;
+
 
 @DeclareRoles({"READ_CARS", "WRITE_CARS"})
 @ServletSecurity(
@@ -30,10 +33,10 @@ public class Cars extends HttpServlet {
             ServletException, IOException {
         List<CarDto> cars= carsBean.findAllCars();
         request.setAttribute("cars", cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
+        request.setAttribute("numberOfFreeParkingSpots", 10 - cars.size());
         request.setAttribute("activePage", "Cars");
 
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request,response);    }
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);  }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
@@ -48,4 +51,12 @@ public class Cars extends HttpServlet {
         }
         response.sendRedirect(request.getContextPath() + "/Cars");
     }
+
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
+    private String licensePlate;
+
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
+    private String parkingSpot;
 }

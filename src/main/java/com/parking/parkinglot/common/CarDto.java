@@ -13,11 +13,10 @@ public class CarDto {
         this.parkingSpot = parkingSpot;
         this.ownerName = ownerName;
     }
-
-
     public String getParkingSpot() {
         return parkingSpot;
     }
+
 
     public String getLicensePlate() {
         return licensePlate;

@@ -1,5 +1,7 @@
 package com.parking.parkinglot.entities;
 import jakarta.annotation.security.DeclareRoles;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
 import jakarta.servlet.annotation.HttpConstraint;
 import jakarta.servlet.annotation.HttpMethodConstraint;
 import jakarta.servlet.annotation.ServletSecurity;
@@ -12,13 +14,16 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.parking.parkinglot.ejb.InvoiceBean;
+import jakarta.validation.constraints.Email;
+
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-@DeclareRoles({"READ_USERS", "WRITE_USERS"})
+@DeclareRoles({"READ_USERS", "WRITE_USERS", "INVOICING"})
+
 @ServletSecurity(
         value = @HttpConstraint(rolesAllowed = {"READ_USERS"}),
         httpMethodConstraints = {
@@ -36,25 +41,31 @@ public class Users extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        List<UserDto> users = usersBean.findAllUsers();
-        request.setAttribute("users", users);
+        request.setAttribute("activePage", "Users");
+        request.setAttribute("users", usersBean.findAllUsers());
 
-       if(!invoiceBean.getUserIds().isEmpty()) {
-            Collection<String> usernames=usersBean.findUsernamesByUserIds(invoiceBean.getUserIds());
+        if (request.isUserInRole("INVOICING")) {
+            Collection<String> usernames =
+                    usersBean.findUsernamesByUserIds(invoiceBean.getUserIds());
             request.setAttribute("invoices", usernames);
         }
 
-        request.getRequestDispatcher("/WEB-INF/pages/users.jsp").forward(request, response);
+        request.getRequestDispatcher("/WEB-INF/pages/users/users.jsp")
+                .forward(request, response);
     }
-
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String [] userIdsAsString = request.getParameterValues("user_ids");
+        if (!request.isUserInRole("INVOICING")) {
+            response.sendError(HttpServletResponse.SC_FORBIDDEN);
+            return;
+        }
+
+        String[] userIdsAsString = request.getParameterValues("user_ids");
         if (userIdsAsString != null) {
             List<Long> userIds = new ArrayList<>();
-            for(String userIdAsString : userIdsAsString) {
-            userIds.add(Long.parseLong(userIdAsString));
+            for (String userIdAsString : userIdsAsString) {
+                userIds.add(Long.parseLong(userIdAsString));
             }
             invoiceBean.getUserIds().addAll(userIds);
         }

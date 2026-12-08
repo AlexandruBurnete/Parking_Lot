@@ -14,7 +14,11 @@ public class User {
     @Column(name = "id", nullable = false)
     private Long id;
 
+    @Basic
+    @Column(unique = true, nullable = false, length = 100)
     private String username;
+    @Basic
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
     private String password;
     public String getUsername() {
